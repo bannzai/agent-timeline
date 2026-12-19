@@ -14,6 +14,7 @@ Claude Code / Codex のセッションを X のタイムライン風に表示す
 - ブランチを push して PR を作ると、PR ごとに CI が動く。PR の無いブランチで動かす時: `gh workflow run ci.yml --ref <ブランチ>`
 - CI の手順が検証コマンドになる: `npm ci` → `npm run lint` → `npm run format:check` → `npm run typecheck` → `npm run build` → `npm test`。E2E (`npm run test:e2e`。どのマシンで動かしても `fixtures/` の合成セッションと偽の `tmux`・`ps` を読む `e2e/playwright.config.ts` の設定で起動する) は PR ごとには動かさない。CI で動かす時は `gh workflow run e2e.yml --ref <ブランチ>` で起動する (`.github/workflows/e2e.yml`。E2E を PR の必須チェックにしない方針は bannzai/castle の setup-ci skill)
 - 引数なしの `make` は、人が手で動作確認するための入口で、ビルドしてサーバーを起動し http://127.0.0.1:7878 をブラウザで開く (`Makefile` の `web`)。検査・テストは含めず CI が行う
+- `make` の画面は本物のセッション (`~/.claude/projects`・`~/.codex/sessions`) を表示する。スクリーンショットを撮って commit・PR・issue に載せる時は、`make` ではなく `npm run start:fixtures` で `fixtures/` の合成セッションを表示したアプリから撮る (このリポジトリは public で、本物のログは非公開のコード・個人情報・secret を含むため。`.claude/rules/synthetic-fixtures.md`)
 - 結果を待って読む: `gh pr checks <PR> --watch`。失敗は `gh run view <run ID> --log-failed`
 - CI の E2E で画面を確かめる時: dispatch で起動した E2E の run が Playwright の出力 (スクリーンショットを含む) を `e2e-screenshots` artifact として上げる。dispatch の run は PR の checks に出ず、artifact は E2E が失敗しても上がるため、成否は `gh workflow run e2e.yml --ref <ブランチ>` が出力する run の URL の末尾の run ID を `gh run watch <run ID> --exit-status` に渡して確かめる (dispatch は `e2e.yml` が default ブランチにある時だけ受け付けられる)。`gh run download <run ID> -n e2e-screenshots -D ./tmp/e2e-screenshots-<run ID>` で取得し、PNG を Read して画面を判断する
 - 画面の振る舞いを足す時は、`e2e/tests/` の E2E テストでその画面を操作し、`testInfo.outputPath(...)` にスクリーンショットを保存する。そのスクリーンショットが変更の証拠になる
