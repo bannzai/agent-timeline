@@ -89,4 +89,4 @@ agent-timeline は、エージェントが既に書いているファイルを�
 
 ## 検証
 
-ビルド・テスト・画面の確認の方法は [AGENTS.md](../AGENTS.md) にある。要点: 開発マシンではビルドもブラウザでの表示も行わず、GitHub Actions が合成の fixture で行う。
+ビルド・テスト・画面の確認の方法は [AGENTS.md](../AGENTS.md) にある。要点: どのマシンで動かすかはユーザー設定に従い、CI (GitHub Actions) は合成の fixture でテストと E2E を行う。
